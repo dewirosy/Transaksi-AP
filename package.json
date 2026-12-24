@@ -1,0 +1,19 @@
+{
+  "name": "transaksi-ap",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplikasi PWA Pencatatan Transaksi & Keuangan Bisnis (Cloudflare Workers + D1)",
+  "type": "module",
+  "scripts": {
+    "dev": "npx wrangler dev --local --persist-to .wrangler/state",
+    "migrate:local": "npx wrangler d1 migrations apply transaksi-ap-db --local --persist-to .wrangler/state",
+    "migrate:remote": "npx wrangler d1 migrations apply transaksi-ap-db --remote",
+    "seed:local": "npx wrangler d1 execute transaksi-ap-db --local --persist-to .wrangler/state --file=./migrations/0002_seed_data.sql",
+    "seed:remote": "npx wrangler d1 execute transaksi-ap-db --remote --file=./migrations/0002_seed_data.sql",
+    "deploy": "npx wrangler deploy",
+    "check": "node --check worker/index.js && node --check worker/db.js && node --check src/js/app.js && node --check src/js/api.js && node --check src/js/format.js && node --check src/js/components.js && node --check src/sw.js"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}
