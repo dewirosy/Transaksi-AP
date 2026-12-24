@@ -6,6 +6,7 @@ import {
   nowIso,
   parseBody,
   writeAuditLog,
+  formatRp,
   getAccountBalances,
   getSablonBalance,
   getSisihanCategoryTotals,
@@ -176,6 +177,15 @@ export async function handleAuditAndDashboardRoutes(request, env, path, method, 
     const body = await parseBody(request);
     const note = String(body.note || '').trim();
     if (!note) return badRequest('Catatan penyelesaian rekonsiliasi wajib diisi');
+
+    if (flag.flag_type === 'sablon_negative_balance') {
+      const sablon = await getSablonBalance(db);
+      if (sablon.balance < 0) {
+        return badRequest(
+          `Saldo Mutasi Sablon masih minus (${formatRp(sablon.balance)}). Tambahkan alokasi atau kurangi belanja sebelum menyelesaikan rekonsiliasi ini.`
+        );
+      }
+    }
 
     const ts = nowIso();
     await db

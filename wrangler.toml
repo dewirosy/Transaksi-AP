@@ -13,7 +13,7 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "transaksi-ap-db"
-database_id = "GANTI_DENGAN_DATABASE_ID_DARI_WRANGLER"
+database_id = "7388bf5d-ad77-4ff9-868c-7092a155221a"
 migrations_dir = "migrations"
 
 [observability]

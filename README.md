@@ -67,8 +67,8 @@ npm run check
 3. **Jalankan migrasi skema & seed data awal ke D1 remote**:
    ```bash
    npm run migrate:remote
-   npm run seed:remote
    ```
+   Skrip migrasi akan menerapkan `0001_initial_schema.sql` dan `0002_seed_data.sql` berurutan. Tidak perlu menjalankan seed terpisah pada database baru. Jika ingin memastikan/menjalankan ulang seed, `npm run seed:remote` aman karena seed menggunakan `INSERT OR IGNORE`.
 4. **Deploy Worker + PWA Assets (`/src`)**:
    ```bash
    npm run deploy

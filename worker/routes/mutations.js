@@ -304,7 +304,8 @@ export async function handleMutationRoutes(request, env, path, method, url) {
     if (!reason) return badRequest('Alasan koreksi wajib diisi');
 
     const title = String(body.title ?? oldExp.title).trim();
-    const newAmount = Math.max(0, toInt(body.amount ?? oldExp.amount));
+    const newAmount = toInt(body.amount ?? oldExp.amount);
+    if (newAmount <= 0) return badRequest('Nominal koreksi belanja Sablon harus lebih dari Rp 0');
     const delta = newAmount - toInt(oldExp.amount);
     const ts = nowIso();
 
