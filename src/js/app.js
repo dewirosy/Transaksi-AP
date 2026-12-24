@@ -249,6 +249,16 @@ async function init() {
   window.addEventListener('online', () => setSyncStatus(true));
   window.addEventListener('offline', () => setSyncStatus(false, 'Perangkat sedang offline'));
 
+  window.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const modalRoot = document.getElementById('modal-root');
+    if (modalRoot && !modalRoot.hidden) {
+      modalRoot.hidden = true;
+      const modalDialog = document.getElementById('modal-dialog');
+      if (modalDialog) modalDialog.innerHTML = '';
+    }
+  });
+
   setupPwaInstall();
 
   try {
