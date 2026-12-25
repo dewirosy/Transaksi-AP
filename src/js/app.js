@@ -261,12 +261,10 @@ async function init() {
 
   setupPwaInstall();
 
-  try {
-    await loadMeta();
-  } catch (err) {
-    toast(`Koneksi awal: ${err.message}`, 'error');
-  }
   renderCurrentView();
+  loadMeta().catch((err) => {
+    toast(`Koneksi awal: ${err.message}`, 'error');
+  });
 }
 
 init();

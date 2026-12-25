@@ -7,12 +7,28 @@ async function request(method, path, body = null) {
     method,
     headers: { Accept: 'application/json' },
   };
+  const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+  if (controller) opts.signal = controller.signal;
   if (body !== null) {
     opts.headers['Content-Type'] = 'application/json';
     opts.body = JSON.stringify(body);
   }
 
-  const res = await fetch(path, opts);
+  const timeoutId = controller
+    ? setTimeout(() => controller.abort(), 15000)
+    : null;
+
+  let res;
+  try {
+    res = await fetch(path, opts);
+  } catch (err) {
+    if (controller?.signal.aborted) {
+      throw new Error('Permintaan ke server melebihi 15 detik. Periksa koneksi atau reload halaman.');
+    }
+    throw err;
+  } finally {
+    if (timeoutId) clearTimeout(timeoutId);
+  }
   let payload = null;
   try {
     payload = await res.json();

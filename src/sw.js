@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transaksi-ap-shell-v3';
+const CACHE_NAME = 'transaksi-ap-shell-v4';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -61,19 +61,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // App shell: network-first agar update deployment langsung dipakai tablet,
-  // dengan cache sebagai fallback saat offline.
+  // App shell: tampilkan cache segera, lalu perbarui di latar belakang.
   if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(request)
-        .then((response) => {
+      caches.match(request).then((cached) => {
+        const networkFetch = fetch(request)
+          .then((response) => {
           if (response && response.ok && response.type === 'basic') {
             const copy = response.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
           }
           return response;
-        })
-        .catch(() => caches.match(request).then((cached) => cached || caches.match('/index.html')))
+          })
+          .catch(() => cached || caches.match('/index.html'));
+        return cached || networkFetch;
+      })
     );
   }
 });
