@@ -1,4 +1,4 @@
-const CACHE_NAME = 'transaksi-ap-shell-v4';
+const CACHE_NAME = 'transaksi-ap-shell-v5';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -50,7 +50,9 @@ self.addEventListener('fetch', (event) => {
       fetch(request).catch(
         () =>
           new Response(
-            JSON.stringify({ error: 'Sedang offline — sambungkan internet untuk sinkronisasi Cloudflare D1.' }),
+            JSON.stringify({
+              error: 'Tidak dapat menyambung ke Cloudflare D1. Periksa koneksi internet, DNS, atau jaringan yang digunakan.',
+            }),
             {
               status: 503,
               headers: { 'Content-Type': 'application/json; charset=utf-8' },
